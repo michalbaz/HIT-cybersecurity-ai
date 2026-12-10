@@ -1,10 +1,11 @@
 # Lab 1a: Raw Security Logs → Rule-Based Detection → MITRE ATT&CK → SOC Dashboard
-* **Student:** Michal Bazarsky
+* In this lab, we ran the SOC detector and dashboard on synthetic security logs using Docker. We tested how the rules react to log changes and the event simulator, and practiced separating log facts from guesses.
 
 ## Docker Verification & Initial Findings
-  ![Dashboard screenshot](../misc/lab1a_dashboard.png)
-  **Initial Finding Count:** The clean baseline log produced exactly 2 findings, 'T1110 Brute Force' and 'T1046 Network Service Discovery'. 
-  **Lab Configuration:** All lab activities were performed in an isolated local environment using the supplied `security.log`, `findings.json`, and offline MITRE STIX data.
+![Dashboard screenshot](../misc/lab1a_dashboard.png)
+* **Docker Verification:** Confirmed with `docker compose ps` that both `detector` and `dashboard` were running and reachable at `http://localhost:8000`.
+* **Initial Finding Count:** The clean baseline log produced **2 findings**: `T1110` (Brute Force) from `172.18.0.5` and `T1046` (Network Service Discovery) from `172.18.0.7`.
+* **Lab Configuration:** All lab activities were performed in an isolated local environment using the supplied `security.log`, generated `findings.json`, and offline MITRE STIX data (`mitre/enterprise-attack-mini.json`).
 
 ## Evidence Mapping Table
 | Evidence | Rule | Technique | Tactic | Uncertainty |
@@ -33,7 +34,7 @@
 * **Changed log lines:** Appended three new synthetic `WARN Failed password` records originating from a single new IP (`192.0.2.55`).
 * **Predicted:** a new T1110 finding for 192.0.2.55 after the next detector scan.
 * **Actual result:** a new T1110 finding for 192.0.2.55 after the next detector scan.
-* **Explanation:** 3 new attempts were added, all from the same source IP. Together they reached the failed attemp threshold and a new finding appeared.
+* **Explanation:** 3 new attempts were added, all from the same source IP. Together they reached the failed attempt threshold and a new finding appeared.
 
 ### C4
 ![Dashboard screenshot](../misc/lab1a_c4.png)
@@ -44,15 +45,10 @@
 
 ## Simulator Activity Observation
 ![Dashboard screenshot](../misc/lab1a_simulator.png)
-* When the simulator was running, the finding counts did not remain stable; they increased over time (jumping from 2 to 7 total findings) because the simulator continually appended synthetic events at roughly 10-second intervals. 
-This makes the simulator much less reproducible than the manual experiments because it generates randomized IP addresses continuously.
+* When the simulator was running, the finding counts did not remain stable; they increased over time (jumping from 2 to 7 total findings) because the simulator continually appended synthetic events at roughly 10-second intervals. This makes the simulator much less reproducible than the manual experiments because it generates randomized IP addresses continuously. Because of this, the simulator is good for watching new alerts pile up, while manual log edits are much better for testing how a specific rule works.
 
 ## SOC Narrative
 
-During the investigation of the raw security logs, the SOC dashboard flagged findings for T1110 (Brute Force) and T1046 (Network Service Discovery). 
-The actual facts we see in the logs are just lines showing "Failed password" from certain IPs, and a single message saying "Network scan detected."
-Because the system matches these exact words, it automatically guesses these are "Possible brute-force" and "Possible network service discovery" events.
+During the investigation of the raw security logs, the SOC dashboard flagged findings for T1110 (Brute Force) and T1046 (Network Service Discovery). The actual facts we see in the logs are just lines showing "Failed password" from certain IPs, and a single line saying "Network scan detected." Because the system matches these words, it guesses these are brute-force and network discovery events.
 
-However, We must separate the observed facts from the system's guesses.
-The logs only prove that some login attempts failed and a scan happened. They do not prove that a hacker successfully broke into the system, or who the attacker actually is. 
-Mapping an event to MITRE ATT&CK just means the activity looks like a known technique. We still need to investigate more to confirm if it was a real attack.
+However, we must separate the observed facts from the system's guesses. The T1110 rule does not check a time window, and T1046 just trusts the words in the log. The logs only prove that some login attempts failed and a scan message appeared—not that a hacker broke in, or who the attacker is. Mapping an event to MITRE ATT&CK just means the activity looks like a known technique, so we still need to investigate more to confirm a real attack.
