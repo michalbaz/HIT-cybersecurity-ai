@@ -1,5 +1,5 @@
 # Lab 2 — Anomaly Detection
-This lab compares two anomaly-detection approaches, Isolation Forest and Autoencoder with categorical embeddings.
+This lab compares two anomaly-detection approaches (Isolation Forest and an Autoencoder with categorical embeddings) on a synthetic endpoint file-access dataset (MITRE T1083), including EDA, 2D PCA plots, and SOC alert analysis.
 
 ## Contents
 - `AnomalyDetectionComparison.ipynb` — Main notebook containing synthetic data generation, EDA, both models, quantitative comparison, PCA visualizations, SOC alert/disagreement analysis, and conclusion.
