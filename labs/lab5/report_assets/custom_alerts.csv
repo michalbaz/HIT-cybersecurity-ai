@@ -1,0 +1,13 @@
+﻿run_id,mitre_tactic,mitre_technique,alerts,hosts,late_alerts,duplicate_rows,traced,p95_ms,avg_score
+custom_w1_1_fixed,TA0002:Execution,T1059.001:PowerShell,6184,30,5796,0,3987,32816.9,0.098
+custom_w1_1_fixed,TA0006:CredentialAccess,T1110:BruteForce,5220,30,4907,0,3402,33022.7,0.0518
+custom_w1_1_fixed,TA0010:Exfiltration,T1041:ExfilOverC2,1546,30,1469,0,971,32923.4,0.1028
+custom_w1_2,TA0002:Execution,T1059.001:PowerShell,6214,30,5833,0,3928,31795.3,0.099
+custom_w1_2,TA0006:CredentialAccess,T1110:BruteForce,5028,30,4709,0,3145,31819.6,0.0514
+custom_w1_2,TA0010:Exfiltration,T1041:ExfilOverC2,1654,30,1564,0,1028,31854.3,0.1037
+custom_w4_1,TA0002:Execution,T1059.001:PowerShell,7411,30,0,0,4273,122.8,0.0983
+custom_w4_1,TA0006:CredentialAccess,T1110:BruteForce,6221,30,0,0,3554,122.8,0.0516
+custom_w4_1,TA0010:Exfiltration,T1041:ExfilOverC2,1930,30,0,0,1104,122,0.1035
+custom_w4_2,TA0002:Execution,T1059.001:PowerShell,7495,30,0,0,4070,126.4,0.0985
+custom_w4_2,TA0006:CredentialAccess,T1110:BruteForce,5986,30,0,0,3255,128.7,0.0511
+custom_w4_2,TA0010:Exfiltration,T1041:ExfilOverC2,2048,30,0,0,1169,123.5,0.1035
