@@ -14,3 +14,13 @@ Personal course repository for **AI-Enhanced Cybersecurity** (HIT), containing l
 | **Lab 2a** | Morpheus Lite — Human-AI Decision-Making in a SOC (XAI, RAI, Meta-AI) | [README.md](labs/lab2a/README.md) |
 | **Lab 4** | LLM Agent Workflow — Pharmacy Info Assistant (Defender + Tools) | [README.md](labs/lab4/README.md) · [AGENT.md](labs/lab4/AGENT.md) |
 | **Lab 5** | Accelerated AI for Security Monitoring (Batching, Treelite & Scaling) | [README.md](labs/lab5/README.md) · [REPORT.md](labs/lab5/REPORT.md) |
+
+## Final Project
+
+### AI SOC Copilot — LLM-Based Security Investigation Assistant
+
+An extension of Morpheus Lite (Lab 2a) that integrates an LLM agent to assist SOC analysts in investigating security alerts. The agent will analyze available evidence, explain suspicious activity, identify missing information, and answer follow-up questions while keeping the final decision in the analyst's hands.
+
+The project will also include improvements to the existing dashboard, telemetry visualization, and synthetic data generation.
+
+**Status:** In development
