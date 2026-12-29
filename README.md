@@ -19,8 +19,10 @@ Personal course repository for **AI-Enhanced Cybersecurity** (HIT), containing l
 
 ### AI SOC Copilot — LLM-Based Security Investigation Assistant
 
-An extension of Morpheus Lite (Lab 2a) that integrates an LLM agent to assist SOC analysts in investigating security alerts. The agent will analyze available evidence, explain suspicious activity, identify missing information, and answer follow-up questions while keeping the final decision in the analyst's hands.
+An extension of Morpheus Lite (Lab 2a) that integrates a guarded LLM agent to assist SOC analysts in investigating security alerts. The agent analyzes available evidence, explains suspicious activity, identifies missing information, and answers follow-up questions while keeping the final decision in the analyst's hands.
 
-The project will also include improvements to the existing dashboard, telemetry visualization, and synthetic data generation.
+The agent uses visualization tools to illustrate the evidence behind its conclusions and correlates related records to identify potential multi-stage attack chains.
+
+The project also includes supporting improvements to the existing dashboard, telemetry visualization, and synthetic data generation.
 
 **Status:** In development
