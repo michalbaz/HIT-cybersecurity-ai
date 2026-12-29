@@ -1,5 +1,6 @@
 # Lab 5 | Accelerated AI for Security Monitoring
 
+The purpose of this lab is to understand what causes delays in an AI-based security monitoring system and how to keep alerts timely when traffic increases.
 In this lab, I tested how batching, the inference engine and the number of workers affected detection time. I also checked whether the queue could recover between two traffic surges.
 
 With one worker, recall was 99.5% in both runs, yet 24,278 of 25,846 alerts arrived late. With four workers, all 31,091 alerts arrived within one second.
@@ -10,13 +11,28 @@ I ran the lab on Windows 11 with an AMD Ryzen 5 7600 (6 cores, 12 logical proces
 
 The SLA limits were 1,000 ms for end-to-end p95 and 500 events for peak lag. I used the CSV for comparisons because ClickStack groups measurements differently. The CSV reports latency for scored events and the highest sum of four-second average lags across workers.
 
+### Lab infrastructure
+
+The lab simulates a security monitoring system that receives and analyzes events in real time.
+
+- **Locust** generates normal and malicious activity and sends the events to Redpanda through HTTP requests.
+- **Redpanda** acts as a message broker. It stores incoming events in topics until the workers process them.
+- **AI workers** read events from Redpanda, extract their features and use the trained model to detect anomalies.
+- **Inference server** is an optional component used in Stage 5. It combines requests from multiple workers into larger batches before running the model.
+- **ClickStack** collects and displays metrics, logs and traces, allowing me to investigate delays and security alerts.
+- **Streamlit** provides the offline benchmark, experiment comparisons and CSV exports.
+
+I used Docker Compose to run the supporting infrastructure, while Locust and Streamlit ran locally.
+
+Since receiving and processing events are separate operations, Redpanda can continue accepting events even when the workers cannot keep up. This explains how Locust can report successful requests while security alerts are significantly delayed.
+
 ### How I ran the lab
 
-I followed the [student guide](STUDENT_GUIDE.md) and opened two PowerShell terminals in `labs/lab5`. In the first one, I set up the environment and started Streamlit.
+Following the [student guide](STUDENT_GUIDE.md) I opened two PowerShell terminals in `labs/lab5`. In the first one, I set up the environment and started Streamlit.
 
 ```powershell
 uv sync
-docker compose --profile debug up -d
+docker compose up -d
 uv run lab5-train
 uv run streamlit run app.py
 ```
